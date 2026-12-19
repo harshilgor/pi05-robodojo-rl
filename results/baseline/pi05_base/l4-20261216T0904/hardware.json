@@ -1,0 +1,32 @@
+{
+  "name": "NVIDIA L4",
+  "count": 1,
+  "free": 23455662080,
+  "total": 23659151360,
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "available": true,
+  "driver": "580.196.07",
+  "cpu": 8,
+  "cores": 4,
+  "ram": {
+    "total": 33651929088,
+    "available": 31693660160,
+    "percent": 5.8,
+    "used": 1458081792,
+    "free": 13780574208,
+    "active": 1787301888,
+    "inactive": 16842022912,
+    "buffers": 41222144,
+    "cached": 18372050944,
+    "shared": 9498624,
+    "slab": 601681920
+  },
+  "disk": {
+    "total": 155897610240,
+    "used": 67724718080,
+    "free": 88156114944
+  },
+  "bf16": true,
+  "fp16": true
+}

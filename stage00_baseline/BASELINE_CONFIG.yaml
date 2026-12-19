@@ -1,0 +1,67 @@
+# Frozen baseline configuration for RoboDojo-adapted π0.5.
+# Fill measured fields after the pilot / full benchmark. Do not edit
+# scientific identity fields once the pilot is accepted as "baseline".
+
+experiment:
+  name: pi05_robodojo_adapted_baseline
+  comparison: "RoboDojo-adapted π0.5  →  RoboDojo-adapted π0.5 + RL"
+  note: >
+    The public RoboDojo π0.5 checkpoint is already fine-tuned on RoboDojo
+    demos (ARX X5 joint). It is NOT the untouched OpenPI π0.5 base model.
+
+checkpoint:
+  hf_dataset: RoboDojo-Benchmark/RoboDojo
+  path_on_pod: /workspace/checkpoints_download/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999
+  relative_label: ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999
+  step: 59999
+  embodiment: arx_x5
+  action_type: joint
+  norm_stats: assets/arx_x5_sim/norm_stats.json
+  sha256_or_mtime: TBD  # record after freeze
+
+software:
+  robodojo_root: /root/RoboDojo
+  robodojo_git_commit: TBD  # `git rev-parse HEAD` once .git is present
+  xpolicylab_git_commit: TBD
+  isaac_sim_version: TBD  # from isaacsim package / omniverse
+  isaaclab_version: TBD
+  policy_env: uv  # Pi_05 openpi .venv
+  sim_conda_env: RoboDojo
+
+hardware:
+  gpu: NVIDIA RTX 6000 Ada Generation
+  gpu_count: 1
+  host: runpod
+
+eval_protocol:
+  policy_dir: XPolicyLab/policy/Pi_05
+  env_cfg: arx_x5
+  action_type: joint
+  seed: 0
+  held_out_rule: >
+    Official RoboDojo eval layouts / seeds used here stay frozen for
+    reporting. Do NOT add these layouts to the RL training curriculum.
+
+phases:
+  smoke:
+    tasks: [push_T, stack_bowls, insert_tubes]
+    eval_num: 1
+    status: pending
+  pilot:
+    tasks: [push_T, stack_bowls, insert_tubes]
+    eval_num: 10
+    seed: 0
+    status: pending
+    purpose: strengths / weaknesses / runtime before full 42-task baseline
+  full:
+    tasks: all_42_core
+    eval_num: native
+    status: not_started
+
+metrics_to_record:
+  - success_rate          # binary completion %
+  - official_task_score   # RoboDojo success / partial-progress score (KEEP SEPARATE)
+  - avg_episode_length
+  - failure_categories
+  - inference_latency_ms
+  - eval_gpu_hours

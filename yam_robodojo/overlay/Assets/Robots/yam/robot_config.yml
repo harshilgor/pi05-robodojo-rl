@@ -1,0 +1,26 @@
+# One YAM arm. Joint order, units and the 0 (closed) to 1 (open) gripper match se3labs/real-robodojo-teleop-500.
+urdf_path: yam.urdf
+srdf_path: ""
+ee_type: gripper
+base_link: base
+ee_link: gripper
+ee_joints: joint6
+arm_joints_name: [joint1, joint2, joint3, joint4, joint5, joint6]
+gripper_joints_name: [joint7, joint8]
+gripper_finger_links: [tip_left, tip_right]
+gripper_scale: [0.0, 0.04695]
+gripper_bias: 0.146773
+gripper_move:
+  sign: 1
+  mimic: [joint8, 1.0, 0.0]
+delta_matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+global_trans_matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+rotate_lim: [0, 0]
+# I2RT's wrist D405 mount, in USD camera axes (looks along -Z, +Y up).
+camera:
+  - name: cam_wrist
+    link: gripper
+    type: D405_YAM
+    mesh: pinhole
+    pos: [0.000000, -0.070435, 0.077006]
+    ori: [0.216445, 0.976295, 0.000000, 0.000002]

@@ -1,0 +1,11 @@
+{
+  "status": "blocked",
+  "reference_checkpoint": "gs://openpi-assets/checkpoints/pi05_base",
+  "weights": "checkpoints\\pretrained\\pi05\\model.safetensors",
+  "reason": "Expected OpenPI PyTorch model.safetensors at checkpoints\\pretrained\\pi05\\model.safetensors",
+  "offline": null,
+  "rollouts": {
+    "status": "blocked",
+    "reason": "Baseline policy unavailable and no matching YAM simulator adapter supplied"
+  }
+}

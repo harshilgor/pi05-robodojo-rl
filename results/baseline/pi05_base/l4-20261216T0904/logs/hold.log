@@ -1,0 +1,1 @@
+{'episode': 4, 'task': 'ROBODOJO-REAL-03', 'frames': 1235, 'windows': 1186, 'joint_mae': 0.1135540122979008, 'joint_rmse': 0.23114930081601898, 'gripper_mae': 0.12842109031777382, 'gripper_rmse': 0.2602496990707807, 'action_mse': 0.05547284306754836} 64883

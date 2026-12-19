@@ -1,0 +1,29 @@
+annotator:
+  common:
+    enabled: True
+    rgb_capture:
+      type: rgb
+      device: cpu
+  cam_head:
+    enabled: True
+    rgb_capture:
+      type: rgb
+      device: cpu
+  cam_left_wrist:
+    enabled: True
+    rgb_capture:
+      type: rgb
+      device: cpu
+  cam_right_wrist:
+    enabled: True
+    rgb_capture:
+      type: rgb
+      device: cpu
+
+# Overhead camera pose estimated from the real topdown_left videos (episodes 0-5), in USD camera axes.
+cam_head:
+  camera:
+    type: D405_YAM
+    mesh: pinhole
+    pos: [0.058078, -0.459692, 1.814181]
+    ori: [-0.970199, -0.239835, -0.034533, 0.000766]

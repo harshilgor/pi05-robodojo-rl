@@ -1,0 +1,69 @@
+wandb: Tracking run with wandb version 0.19.11
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb:                                                                                
+wandb: 
+wandb: Run history:
+wandb:  allocated_MiB ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▇█▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅
+wandb:          batch ▁▁▂▃▄█
+wandb:     best_batch ▁
+wandb:   chunks_per_s █▁▄▇███
+wandb:        cpu_pct ▁▁▁█▄▄▄▄▄▄▄▄▄▄▄▆▁▁▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+wandb:        gpu_pct ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▃▁▆▅█▄▄████████████
+wandb:    gpu_pct_max ▁
+wandb:   gpu_pct_mean ▁
+wandb:   loader_fps/0 ▁
+wandb:   loader_fps/2 ▁
+wandb:   loader_fps/4 ▁
+wandb:     parity_rms ▁▇▆▆█▇
+wandb:     peak_bytes █▁▁▂▃▄█
+wandb:       reserved ▁▁▁▁▃█
+wandb:   reserved_MiB ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▅▆▆▆▆▆▆▆▆▆▆▆███████████
+wandb: single_mean_ms ▁
+wandb:  single_std_ms ▁
+wandb:        speedup ▁
+wandb: 
+wandb: Run summary:
+wandb:  allocated_MiB 7665.99902
+wandb:          batch 32
+wandb:     best_batch 8
+wandb:   chunks_per_s 5.63068
+wandb:        cpu_pct 12.9
+wandb:        gpu_pct 100
+wandb:    gpu_pct_max 100
+wandb:   gpu_pct_mean 43.75676
+wandb:   loader_fps/0 40.05875
+wandb:   loader_fps/2 61.82245
+wandb:   loader_fps/4 83.26854
+wandb:     parity_rms 0.00531
+wandb:     peak_bytes 11850110464
+wandb:       reserved 14061404160
+wandb:   reserved_MiB 13410
+wandb: single_mean_ms 422.79711
+wandb:  single_std_ms 7.96806
+wandb:        speedup 2.47148
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/harsh/base/results/baseline/pi05_base/l4-20261216T0904/wandb/offline-run-20261216_092147-59op4roj
+wandb: Find logs at: ./results/baseline/pi05_base/l4-20261216T0904/wandb/offline-run-20261216_092147-59op4roj/logs
+wandb: Tracking run with wandb version 0.19.11
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb:                                                                                
+wandb: 
+wandb: Run history:
+wandb:   action_mse ▁
+wandb:  gripper_mae ▁
+wandb: gripper_rmse ▁
+wandb:    joint_mae ▁
+wandb:   joint_rmse ▁
+wandb: 
+wandb: Run summary:
+wandb:   action_mse 0.05018
+wandb:  gripper_mae 0.1639
+wandb: gripper_rmse 0.30383
+wandb:    joint_mae 0.10471
+wandb:   joint_rmse 0.20773
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/harsh/base/results/baseline/pi05_base/l4-20261216T0904/wandb/offline-run-20261216_092148-ht217xeo
+wandb: Find logs at: ./results/baseline/pi05_base/l4-20261216T0904/wandb/offline-run-20261216_092148-ht217xeo/logs
+{'single_mean_ms': 422.7971086502075, 'single_std_ms': 7.968062854217684, 'single_p50_p95_p99_ms': [421.37310791015625, 439.3131820678711, 447.0906021118164], 'best_batch': 8, 'chunks_per_s': 5.845543778998485, 'speedup': 2.4714790082487674, 'peak_bytes': 11850110464, 'gpu_pct_mean': 43.75675675675676, 'gpu_pct_max': 100.0, 'workers_fps': {'0': 40.05874504799621, '2': 61.82245248509853, '4': 83.26853523376028}} {'hardware': {'id': '59op4roj', 'path': 'offline-run-20261216_092147-59op4roj'}, 'validation': {'id': 'ht217xeo', 'path': 'offline-run-20261216_092148-ht217xeo'}}

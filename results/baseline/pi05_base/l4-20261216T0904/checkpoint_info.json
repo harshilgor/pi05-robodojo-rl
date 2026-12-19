@@ -1,0 +1,26 @@
+{
+  "source": "gs://openpi-assets/checkpoints/pi05_base",
+  "sha256": "8f8db0ab110c5d2b1c41529ddf246c672efe5b9a5b14c25a0aeb62416472b6c1",
+  "config": {
+    "action_dim": 32,
+    "action_horizon": 50,
+    "paligemma_variant": "gemma_2b",
+    "action_expert_variant": "gemma_300m",
+    "precision": "float32"
+  },
+  "openpi": "215abfb217dbac7d5f1273282331b9b1866c0479",
+  "assets": [
+    "arx",
+    "arx_mobile",
+    "droid",
+    "fibocom_mobile",
+    "franka",
+    "trossen",
+    "trossen_mobile",
+    "ur5e",
+    "ur5e_dual"
+  ],
+  "verification": "GCS CRC32C, strict parameters, unused expert lm_head removed; tied VLM embedding",
+  "missing": [],
+  "unexpected": []
+}

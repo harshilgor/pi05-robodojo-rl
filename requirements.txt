@@ -1,0 +1,8 @@
+-r requirements-rl-offline.txt
+torch>=2.2
+huggingface-hub>=0.28
+pyarrow>=14
+av>=14
+peft==0.17.1
+safetensors>=0.4.3
+wandb>=0.19,<1

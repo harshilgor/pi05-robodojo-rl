@@ -1,0 +1,5 @@
+Converting PI0 checkpoint from checkpoints/pi05_base to checkpoints/pretrained/pi05
+Model config: Pi0Config(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, pytorch_compile_mode='max-autotune')
+<All keys matched successfully>
+Model conversion completed successfully!
+Model saved to checkpoints/pretrained/pi05

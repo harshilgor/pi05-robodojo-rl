@@ -1,0 +1,7 @@
+# CPU-only deps to develop / dry-run the RL data pipeline without Isaac or a GPU.
+numpy>=1.24
+h5py>=3.8
+Pillow>=9.0
+PyYAML>=6.0
+# optional:
+# pyarrow>=14.0  # enables parquet shard alongside jsonl in lerobot_export

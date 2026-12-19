@@ -1,0 +1,130 @@
+# Stage 4 — RL fine-tuning hyperparameters and hardware allocation.
+# Train seeds MUST stay disjoint from Stage 8 held-out eval seeds.
+
+experiment_name: pi05_rl_push_t
+algorithm: ppo
+mode: ppo  # dry_run | ppo | grpo | sft | sft_export_ready | rlinf
+
+# --- data / interaction budgets (for fair Stage 8 reporting) ---
+max_env_steps: 10000
+max_episodes: 500
+rollout_horizon: 16
+demo_dataset_path: data/lerobot_push_t
+self_imitation_ratio: 0.0  # >0 enables experiment D mix once SFT path is live
+sft_epochs: 5
+
+# --- optimization ---
+learning_rate: 3.0e-4
+rollout_batch_size: 4
+update_epochs: 4
+minibatch_size: 64
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+value_coef: 0.5
+entropy_coef: 0.01
+max_grad_norm: 1.0
+
+# --- policy / env ---
+obs_dim: 16
+act_dim: 7
+hidden: 64
+env_backend: mock  # mock | robodojo | isaac
+policy_backend: gaussian  # gaussian | mock | openpi
+openpi_host: 127.0.0.1
+openpi_port: 8000
+
+# --- env / episode ---
+train_seeds: []  # filled at runtime from ScenarioGenerator base_seed=10000+
+held_out_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+# --- checkpointing ---
+checkpoint_dir: checkpoints/rl_training
+checkpoint_every_steps: 256
+checkpoint_selection: last  # last | best_train_success | fixed_step
+base_checkpoint: ""
+resume_checkpoint: ""
+
+# --- local smoke workflow ---
+device: cpu
+num_env_workers: 1
+gpu_hours_budget: null
+traj_out_dir: data/rollouts
+
+# Used by scripts/train.py --mode pi05 with OpenPI.
+pi05:
+  backend: torch  # torch | jax
+  wandb:
+    project: pi05-robodojo
+    mode: offline  # offline | online | disabled
+  torch:
+    pretrained_checkpoint: checkpoints/pretrained/pi05/model.safetensors
+    device: cuda
+    trainable: action_expert  # lora (1.3M weights) or action_expert (430M weights)
+    # Start a new run from an earlier run's weights, optimizer and normalization. Remove to train from scratch.
+    continue_from: checkpoints/pi05_robodojo_lora/real_robodojo_teleop_expert_torch/8000
+    num_train_steps: 10000  # total: 2,000 new updates, matched to the stage-2 run at 10,000 (the control)
+    accumulation_steps: 1
+    loader_workers: 6  # background processes that decode video
+    warmup_steps: 200
+    learning_rate: 2.0e-5
+    # With continue_from, the rate falls to final_learning_rate over schedule_steps new updates.
+    schedule_steps: 20000
+    final_learning_rate: 5.0e-6
+    ema_decay: 0.999  # also keep a running average of the weights. Remove to turn off
+    weight_decay: 1.0e-8
+    max_grad_norm: 1.0
+    log_interval: 1
+    save_interval: 2000  # one checkpoint per screening run (disk space)
+    validation_interval: 2000
+    keep_only_best_and_last: false
+    save_optimizer: false  # screening run: weights and averaged weights only, about 3.4 GB per checkpoint
+    validation_max_windows: 512
+    validation_seed: 42
+    early_stopping_patience: 5
+  openpi_root: /root/RoboDojo/XPolicyLab/policy/Pi_05/openpi
+  pretrained_params: /workspace/checkpoints_download/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params
+  dataset_source: real_robodojo
+  dataset: data/real-robodojo-teleop-500
+  # Predict each joint as a change from its current position. Grippers stay absolute (0 closed, 1 open).
+  relative_joint_actions: true
+  # Also train on the last 49 starting points of each recording. Their missing actions are left out of the loss.
+  terminal_windows: true
+  # Screening run C+E: targets from the previous command, velocities through the trainable encoder.
+  velocity_input: encoder
+  action_reference: previous_command
+  dataset_split:
+    seed: 42
+    validation_fraction: 0.1
+    test_fraction: 0.1
+  seed: 42
+  batch_size: 16
+  num_train_steps: 3000
+  log_interval: 25
+  save_interval: 500
+  keep_period: 1000
+  fsdp_devices: 1
+  run:
+    name: pi05_robodojo_lora
+    exp_name: screen_command_encoder
+    checkpoint_base_dir: checkpoints
+  cameras:
+    base_0_rgb: topdown_left
+    left_wrist_0_rgb: wrist_left_left
+    right_wrist_0_rgb: wrist_right_left
+  model:
+    action_dim: 32
+    action_horizon: 50
+    paligemma_variant: gemma_2b_lora
+    action_expert_variant: gemma_300m_lora
+  schedule:
+    warmup_steps: 100
+    peak_lr: 2.5e-5
+    decay_steps: 3000
+    decay_lr: 2.5e-6
+  optimizer:
+    b1: 0.9
+    b2: 0.95
+    eps: 1.0e-8
+    weight_decay: 1.0e-10
+    clip_gradient_norm: 1.0

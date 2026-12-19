@@ -1,0 +1,144 @@
+{
+ "run": {
+  "updates": 3000,
+  "action_representation": "joint change from current position, absolute grippers",
+  "best_checkpoint": 2500,
+  "examples_seen_at_best": 40000,
+  "training_windows": 520767,
+  "checkpoint_on_vm": "~/smoke/checkpoints/pi05_robodojo_lora/real_robodojo_teleop_relative_torch/2500",
+  "validation_loss": {
+   "250": 0.034529,
+   "500": 0.032075,
+   "750": 0.031304,
+   "1000": 0.030866,
+   "1250": 0.030738,
+   "1500": 0.030296,
+   "1750": 0.030279,
+   "2000": 0.029884,
+   "2250": 0.029805,
+   "2500": 0.029743,
+   "2750": 0.029755,
+   "3000": 0.029751
+  },
+  "note": "This loss is not comparable with the exact-position run"
+ },
+ "validation_recordings_256_windows": {
+  "fine_tuned_at_500": {
+   "joint_mae_rad": 0.13117
+  },
+  "fine_tuned": {
+   "joint_mae_rad": 0.12573,
+   "joint_rmse_rad": 0.22855,
+   "gripper_mae": 0.1133,
+   "gripper_rmse": 0.27201
+  },
+  "hold_current_position": {
+   "joint_mae_rad": 0.11035,
+   "joint_rmse_rad": 0.22099,
+   "gripper_mae": 0.16686,
+   "gripper_rmse": 0.30684
+  }
+ },
+ "diagnosis_joint_mae_rad_100_windows": {
+  "columns": [
+   "all",
+   "step1",
+   "step10",
+   "step25",
+   "step50"
+  ],
+  "fine_tuned": [
+   0.1161,
+   0.0301,
+   0.0639,
+   0.1193,
+   0.1858
+  ],
+  "average_of_8_predictions": [
+   0.1009,
+   0.0263,
+   0.0559,
+   0.1038,
+   0.1608
+  ],
+  "hold_current_position": [
+   0.1064,
+   0.0289,
+   0.0585,
+   0.1089,
+   0.1707
+  ]
+ },
+ "simulation_align_blocks_max_1200_steps": [
+  {
+   "layout": 0,
+   "steps": 756,
+   "success": false,
+   "mean_joint_travel_rad": 2.28,
+   "tool_moved_m": 0,
+   "cubes_moved_m": [
+    0.0355,
+    0.0092,
+    0
+   ],
+   "row_error_start_m": 0.0241,
+   "row_error_end_m": 0.03
+  },
+  {
+   "layout": 1,
+   "steps": 847,
+   "success": false,
+   "mean_joint_travel_rad": 2.53,
+   "tool_moved_m": 0,
+   "cubes_moved_m": [
+    0,
+    0,
+    0.0399
+   ],
+   "row_error_start_m": 0.0306,
+   "row_error_end_m": 0.0338
+  },
+  {
+   "layout": 2,
+   "steps": 1200,
+   "success": false,
+   "mean_joint_travel_rad": 3.66,
+   "tool_moved_m": 0,
+   "cubes_moved_m": [
+    0,
+    0,
+    0
+   ],
+   "row_error_start_m": 0.008,
+   "row_error_end_m": 0.008
+  },
+  {
+   "layout": 3,
+   "steps": 1119,
+   "success": false,
+   "mean_joint_travel_rad": 3.39,
+   "tool_moved_m": 0,
+   "cubes_moved_m": [
+    0.0039,
+    0.0508,
+    0
+   ],
+   "row_error_start_m": 0.0042,
+   "row_error_end_m": 0.0167
+  },
+  {
+   "layout": 4,
+   "steps": 503,
+   "success": false,
+   "mean_joint_travel_rad": 2.01,
+   "tool_moved_m": 0,
+   "cubes_moved_m": [
+    0,
+    0,
+    0.0407
+   ],
+   "row_error_start_m": 0.0064,
+   "row_error_end_m": 0.0091
+  }
+ ]
+}

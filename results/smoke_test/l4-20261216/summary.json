@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "weights": "checkpoints/pretrained/pi05/model.safetensors",
+  "batches": [
+    {
+      "batch_size": 1,
+      "status": "ok",
+      "seconds_per_microbatch": 0.402,
+      "samples_per_second": 2.487,
+      "peak_allocated_gb": 7.345,
+      "peak_reserved_gb": 7.418
+    },
+    {
+      "batch_size": 2,
+      "status": "ok",
+      "seconds_per_microbatch": 0.758,
+      "samples_per_second": 2.64,
+      "peak_allocated_gb": 7.711,
+      "peak_reserved_gb": 7.841
+    },
+    {
+      "batch_size": 4,
+      "status": "ok",
+      "seconds_per_microbatch": 1.497,
+      "samples_per_second": 2.672,
+      "peak_allocated_gb": 8.429,
+      "peak_reserved_gb": 8.626
+    }
+  ],
+  "model": {
+    "load_seconds": 151.8,
+    "action_dim": 32,
+    "total_parameters": 3354687248,
+    "trainable_parameters": 1319968,
+    "trainable_dtypes": [
+      "torch.float32"
+    ],
+    "allocated_gb": 6.963
+  },
+  "gpu": {
+    "name": "NVIDIA L4",
+    "total_gb": 23.659
+  },
+  "checks": {
+    "trainable_tensors_changed": "76/76",
+    "frozen_tensors_without_gradients": true,
+    "checkpoint": {
+      "restored": true,
+      "size_mb": 15.94
+    },
+    "sampled_action_shape": [
+      50,
+      14
+    ]
+  },
+  "data_seconds_per_sample": {
+    "including_downloads": 10.602,
+    "cached": 0.088
+  },
+  "training_estimate": {
+    "microbatch_size": 4,
+    "effective_batch_size": 16,
+    "optimizer_updates": 500,
+    "gpu_hours": 0.832,
+    "excludes": "data loading, validation and checkpoint writes"
+  },
+  "note": "Rounded transcription of /home/harsh/smoke/results/smoke_test/report.json on VM isaac-lab-l4. Cached loading was timed separately."
+}
