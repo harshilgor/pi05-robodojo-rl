@@ -16,3 +16,8 @@ wandb/
 *.h5
 *.h5.tmp
 .DS_Store
+
+# Local cloud settings and packed files
+vm.local.json
+*.tgz
+*.pieces/

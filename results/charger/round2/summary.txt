@@ -1,0 +1,35 @@
+﻿STAGE checking_policy_server 05:35:42
+ACCURACY full precision max 0.00048810243606567383 limit 0.002 | half precision max 0.0058 mean 0.000333
+READY reserved_mb 6340
+STAGE recording_recoveries 05:39:06
+POOL {"mode": "mix", "workers": 2, "widths": [6, 3], "actions": 25131, "wall": 1948, "per_hour_with_startup": 46435, "per_hour_collecting": 47190, "min_free_mib": 1852, "exits": [0, 0]}
+STAGE training 06:11:35
+DATA {'demos': 40, 'practice': 9, 'recoveries': 17, 'unrecovered': 10, 'demo_windows': 3939, 'test_windows': 172, 'practice_windows': 80}
+LOSS CHECK relative gap to the original training loss 0.0
+WARM START /home/harsh/sim/skill/fit/candidate.pt
+START retention 0.0519 unseen demos 0.03133956407546066
+SPEED 2.39 s per update, peak_mb 19563
+DONE updates 737 retention True unseen demos 0.03133956407546066 -> 0.02797961508622393
+STAGE comparing_policies 06:42:14
+ACCURACY full precision max 0.00048810243606567383 limit 0.002 | half precision max 0.0058 mean 0.000333
+READY reserved_mb 6340
+POOL {"mode": "seen", "workers": 1, "widths": [4], "actions": 5000, "wall": 540, "per_hour_with_startup": 33336, "per_hour_collecting": 34772, "min_free_mib": 2947, "exits": [0]}
+POOL {"mode": "eval", "workers": 1, "widths": [4], "actions": 5000, "wall": 543, "per_hour_with_startup": 33163, "per_hour_collecting": 34673, "min_free_mib": 2947, "exits": [0]}
+TEST eval0002_candidate scene 2 success False inserted False net 0.267 {'reach': 0.05, 'grip': 0.0, 'lift': 0.12, 'carry': 0.12, 'align': 0.0, 'insert': 0.0}
+TEST eval0002_teacher scene 2 success False inserted False net -0.016 {'reach': 0.05, 'grip': 0.02, 'lift': 0.12, 'carry': 0.11, 'align': 0.0, 'insert': 0.0}
+TEST eval0003_candidate scene 3 success False inserted False net -0.006 {'reach': 0.05, 'grip': 0.0, 'lift': 0.05, 'carry': 0.01, 'align': 0.0, 'insert': 0.0}
+TEST eval0003_teacher scene 3 success False inserted False net -0.009 {'reach': 0.03, 'grip': 0.0, 'lift': 0.0, 'carry': 0.0, 'align': 0.0, 'insert': 0.0}
+TEST seen0000_candidate scene 120 success False inserted False net -0.013 {'reach': 0.05, 'grip': 0.07, 'lift': 0.11, 'carry': 0.07, 'align': 0.0, 'insert': 0.0}
+TEST seen0001_candidate scene 121 success False inserted False net -0.01 {'reach': 0.01, 'grip': 0.0, 'lift': 0.0, 'carry': 0.0, 'align': 0.0, 'insert': 0.0}
+TEST seen0002_candidate scene 122 success False inserted False net -0.023 {'reach': 0.03, 'grip': 0.0, 'lift': 0.0, 'carry': 0.0, 'align': 0.0, 'insert': 0.0}
+TEST seen0003_candidate scene 123 success False inserted False net -0.026 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.07, 'align': 0.0, 'insert': 0.0}
+STAGE end 06:54:18
+SPEED 2.39 s per update, peak_mb 19563
+TRAIN {'step': 100, 'minutes': 3.8, 'train': 0.03480479929596186, 'unseen_demos': 0.031458530655072536}
+TRAIN {'step': 200, 'minutes': 7.4, 'train': 0.035715570533648135, 'unseen_demos': 0.029758871562080458}
+TRAIN {'step': 300, 'minutes': 11.1, 'train': 0.03633817989379168, 'unseen_demos': 0.03042099181911908}
+TRAIN {'step': 400, 'minutes': 14.8, 'train': 0.03393949642777443, 'unseen_demos': 0.030186945071909575}
+TRAIN {'step': 500, 'minutes': 18.4, 'train': 0.032099224915727975, 'unseen_demos': 0.028950434050057084}
+TRAIN {'step': 600, 'minutes': 22.1, 'train': 0.0325029909145087, 'unseen_demos': 0.02854144307784736}
+TRAIN {'step': 700, 'minutes': 25.7, 'train': 0.0338157510664314, 'unseen_demos': 0.02796660290332511}
+ALLTEXT
