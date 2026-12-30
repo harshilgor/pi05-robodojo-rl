@@ -99,10 +99,10 @@ class NoServer:
         pass
 
 
-def build_env():
+def build_env(slots=1):
     eval_cfg = load_yaml(os.path.join(ENV_CONFIG_PATH, "yam.yml"))
     eval_cfg.update(
-        task_name=args.task_name, num_envs=1, device_id=0, eval_batch=False, policy_name=f"yam_{args.policy}",
+        task_name=args.task_name, num_envs=slots, device_id=0, eval_batch=slots>1, policy_name=f"yam_{args.policy}",
         additional_info="local", seed=0, physx_monitor_enabled=False,
     )
     load = lambda kind: load_yaml(os.path.join(ENV_CONFIG_PATH, kind, eval_cfg["config"][kind] + ".yml"))
@@ -116,7 +116,8 @@ def build_env():
     config, _ = process_config(config, task_name=args.task_name)
     config.eval_cfg.eval_num = args.layouts
     OmegaConf.update(config, "camera.default_frequency", eval_cfg["observation"]["collect_freq"], force_add=True)
-    config.sim.seed = [0]
+    config.sim.scene.num_envs = slots
+    config.sim.seed = [0]*slots
     eval_env.WsModelClient = NoServer
     env = eval_env.create_eval_env(config, app)
     load_layout = env.seed_manager.get_seed_scene_info
@@ -143,13 +144,13 @@ def support_weight(env, share):
     env.sim_step = supported_step
 
 
-def measured_state(env):
+def measured_state(env, slot=0):
     """Measured 14-D state in the dataset's order. RoboDojo's own observation reports the commanded gripper."""
     state = np.zeros(14)
     for robot, (_, joints, gripper) in zip(env.robot_manager.robot_list, ARMS):
         low, high = robot.gripper_scale
-        state[joints] = env.robot_manager.get_joint(robot)[0]
-        state[gripper] = (np.mean(env.robot_manager.get_end_effector_real_val(robot)[0]) - low) / (high - low)
+        state[joints] = env.robot_manager.get_joint(robot)[slot]
+        state[gripper] = (np.mean(env.robot_manager.get_end_effector_real_val(robot)[slot]) - low) / (high - low)
     return state
 
 
@@ -177,7 +178,7 @@ class Pi05Client:
         self.instruction = instruction
         self.checkpoint = None
 
-    def __call__(self, observation, state, seed):
+    def __call__(self, observation, state, seed, previous_action=None):
         images = {}
         for camera, name in CAMERAS.items():
             frame = np.ascontiguousarray(np.asarray(observation["vision"][camera]["color"])[..., :3], dtype=np.uint8)
@@ -185,11 +186,13 @@ class Pi05Client:
         self.connection.send({
             "weights": args.policy.removeprefix("pi05_"), "instruction": self.instruction, "seed": seed,
             "state": state.tolist(), "images": images,
+            "previous_action": (state if previous_action is None else previous_action).tolist(),
         })
         reply = self.connection.recv()
         if "error" in reply:
             raise RuntimeError(reply["error"])
         self.checkpoint = reply["checkpoint"]
+        self.metadata = {k: reply.get(k) for k in ("seconds", "averaged", "samples")}
         return np.asarray(reply["actions"])
 
 

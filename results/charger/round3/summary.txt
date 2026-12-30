@@ -1,0 +1,49 @@
+﻿STAGE training 18:51:48
+DATA windows 407 recordings {121: ['demo0101', 'mix0001'], 126: ['demo0106', 'mix0006'], 31: ['demo0231', 'demo0341', 'mix0019']}
+JOINT READINGS normal ones unchanged, extended ones differ
+TRAINABLE 430098464 dtypes {'torch.float32'}
+LOSS CHECK relative gap to the original training loss 0.0095
+ENCODED 939 examples in 167 s, GPU MB left in use 1650
+BEFORE {"retention": {"ROBODOJO-REAL-03": 0.04352857060730457, "ROBODOJO-REAL-05": 0.05614656901785305, "ROBODOJO-REAL-13": 0.05496426190560063, "ROBODOJO-REAL-17": 0.03632778534665704, "ROBODOJO-REAL-20": 0.10655330870455752, "ROBODOJO-REAL-21": 0.037204809590346284, "ROBODOJO-REAL-28": 0.038790095428174194, "ROBODOJO-REAL-34": 0.052458339794115585, "ROBODOJO-REAL-35": 0.05991987930610776, "ROBODOJO-REAL-39": 0.06193087302381173}, "skill": 0.0784185454249382, "miss_mm": {"approach": 102.3, "transport": 56.8, "align": 35.2, "insert": 26.8, "home": 191.2, "lift": 79.9, "retreat": 54.0, "release": 58.2, "close": 16.1, "recover": 59.2, "put_down": 159.2}, "wrong_picture": {"topdown_left": -0.002, "wrist_left_left": 0.018, "wrist_right_left": 0.089, "all": 0.116}}
+SPEED 0.534 s per update of 16 examples, peak_mb 16029
+SPEED 0.531 s per update of 16 examples, peak_mb 16029
+AFTER {"retention": {"ROBODOJO-REAL-03": 0.1568601155653596, "ROBODOJO-REAL-05": 0.14766524146710122, "ROBODOJO-REAL-13": 0.2533956542611122, "ROBODOJO-REAL-17": 0.1128891110420227, "ROBODOJO-REAL-20": 0.34377169733246166, "ROBODOJO-REAL-21": 0.10150088452630573, "ROBODOJO-REAL-28": 0.13168722069398922, "ROBODOJO-REAL-34": 0.16178515485741876, "ROBODOJO-REAL-35": 0.1269117626361549, "ROBODOJO-REAL-39": 0.1886058755335398}, "skill": 0.0010810451349243522, "miss_mm": {"approach": 3.6, "transport": 2.8, "align": 3.4, "insert": 1.1, "home": 3.3, "lift": 4.0, "retreat": 2.8, "release": 1.9, "close": 0.9, "recover": 2.6, "put_down": 5.4}, "wrong_picture": {"topdown_left": 11.46, "wrist_left_left": 49.574, "wrist_right_left": 82.767, "all": 141.746}}
+DONE updates 2827 examples 45232 worst retention ratio 4.61
+STAGE comparing_policies 19:22:03
+ACCURACY full precision max 0.00048810243606567383 limit 0.002 | half precision max 0.0058 mean 0.000333
+READY reserved_mb 6276
+POOL {"mode": "focus", "workers": 2, "widths": [6, 3], "actions": 10018, "wall": 649, "per_hour_with_startup": 55577, "per_hour_collecting": 58320, "min_free_mib": 1769, "exits": [0, 0]}
+TEST focus0000 scene 31 steps 569 success True inserted True net 1.655 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.2}
+TEST focus0001 scene 121 steps 1250 success False inserted False net -0.008 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.03, 'insert': 0.0}
+TEST focus0002 scene 126 steps 1250 success False inserted False net 0.389 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.17, 'align': 0.01, 'insert': 0.0}
+TEST focus0003 scene 31 steps 699 success True inserted True net 1.655 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.2}
+TEST focus0004 scene 121 steps 1250 success False inserted False net 0.404 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.17, 'align': 0.0, 'insert': 0.0}
+TEST focus0005 scene 126 steps 1250 success False inserted False net 0.342 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.17, 'align': 0.0, 'insert': 0.0}
+TEST focus0006 scene 31 steps 1250 success False inserted False net -0.019 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.0}
+TEST focus0007 scene 121 steps 1250 success False inserted False net -0.01 {'reach': 0.05, 'grip': 0.07, 'lift': 0.12, 'carry': 0.16, 'align': 0.0, 'insert': 0.0}
+TEST focus0008 scene 126 steps 1250 success False inserted False net 0.386 {'reach': 0.05, 'grip': 0.07, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.0}
+TEST replay0000 scene 121 steps 484 success True inserted True net 1.67 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.2}
+TEST replay0001 scene 126 steps 592 success True inserted True net 1.673 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.2}
+TEST replay0002 scene 31 steps 472 success True inserted True net 1.655 {'reach': 0.05, 'grip': 0.08, 'lift': 0.12, 'carry': 0.18, 'align': 0.05, 'insert': 0.2}
+STAGE end 19:35:33
+TRAIN {'step': 250, 'minutes': 2.2, 'train': 0.02012060582637787, 'unseen_demos': None}
+TRAIN {'step': 500, 'minutes': 4.4, 'train': 0.012635258957743645, 'unseen_demos': None}
+TRAIN {'step': 750, 'minutes': 6.6, 'train': 0.00938079971820116, 'unseen_demos': None}
+TRAIN {'step': 1000, 'minutes': 8.8, 'train': 0.006931194104254246, 'unseen_demos': None}
+TRAIN {'step': 1250, 'minutes': 11.1, 'train': 0.005480241496115923, 'unseen_demos': None}
+TRAIN {'step': 1500, 'minutes': 13.3, 'train': 0.004463736899197102, 'unseen_demos': None}
+TRAIN {'step': 1750, 'minutes': 15.5, 'train': 0.0035860775969922543, 'unseen_demos': None}
+TRAIN {'step': 2000, 'minutes': 17.7, 'train': 0.0027796023059636354, 'unseen_demos': None}
+TRAIN {'step': 2250, 'minutes': 19.9, 'train': 0.0024231038987636566, 'unseen_demos': None}
+TRAIN {'step': 2500, 'minutes': 22.1, 'train': 0.0021498159039765596, 'unseen_demos': None}
+TRAIN {'step': 2750, 'minutes': 24.3, 'train': 0.0020821827929466963, 'unseen_demos': None}
+-rw-rw-r-- 1 harsh harsh 4691247 Dec 27 19:35 round3.tgz
+
+fit3:
+total 1680168
+drwxrwxr-x  2 harsh harsh       4096 Dec 27 19:22 .
+drwxrwxr-x 23 harsh harsh       4096 Dec 27 19:35 ..
+-rw-rw-r--  1 harsh harsh 1720468171 Dec 27 19:21 candidate.pt
+-rw-rw-r--  1 harsh harsh       3203 Dec 27 19:22 fit.json
+-rw-rw-r--  1 harsh harsh       1076 Dec 27 19:21 progress.json
+ALLTEXT

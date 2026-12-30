@@ -43,6 +43,24 @@ Full write-ups are in `results/stage-2/`:
 - `ROUND2_RESULTS.md` (C vs C plus the velocity encoder)
 - `FINAL_RUN_RESULTS.md`
 
+## Simulator and charger skill (December 2026)
+
+`yam_robodojo/` adds the dual-arm YAM to the RoboDojo simulator, with rewards, scripted demos, recovery practice, a fast policy server, training and a live dashboard. The first skill is plugging a charger into a power strip.
+
+| Round | Trained | Plug-ins by the policy alone |
+|---|---|---|
+| Fine-tuned model (11,000 updates) | - | 0 of 6 unseen scenes |
+| 1 | Rank-16 adapters (1.3% of the movement values) | 0 of 6 unseen, 0 of 8 trained scenes |
+| 2 | Adapters, with recoveries and practice | 0 of 2 unseen, 0 of 4 trained scenes |
+| 3 | All 430M movement values, 3 scenes | **2 of 9 on its trained scenes**, unseen not tested |
+
+- **Round 3 is not a usable generalist.** Its error on real demos rose on all 10 task types, by up to 4.6 times. It is evidence that the skill can be learned, and new work starts again from the 11,000-update model.
+- **Faster training:** storing the frozen image and language output once gives about 6,800 updates of 16 examples per hour on an L4, against about 1,500 updates of 8 with adapters (`expert_fit.py`).
+- **Joint readings:** pi0.5 cuts off joint readings outside the range of the real demos, which hid a median 71 mm of hand movement in the final step. `wide_state.py` extends that range. Round 3 changed this and the number of trained values together, so their effects are not separated.
+- **These test counts are small.** Treat them as early signs, not success rates.
+
+Run scripts and text results are in `results/charger/`. The dashboard needs `yam_robodojo/vm.local.json` (copy `vm.example.json`). Recordings and model weights are not in this repo.
+
 ## Final model setup
 
 - **Model:** π0.5 with the vision-language part frozen. The full action expert is trained in FP32: 430M of 3.35B weights (12.8%).

@@ -1,0 +1,63 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>π0.5 • Baseline 11,000</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;background:#f3f5f1;color:#172f35;max-width:1320px;font:16px/1.5 system-ui}header{padding:30px;background:#123639;color:white;border-radius:18px}h1{margin:10px 0;line-height:1.12;font-size:clamp(32px,4vw,54px);letter-spacing:-.045em}small{color:#67dfbd;font-weight:bold;letter-spacing:.12em}h2{margin:0 0 6px;letter-spacing:-.025em}p{margin:6px 0 14px}section{padding:24px;background:white;border-radius:16px;margin-top:20px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 12px;border-bottom:1px solid #dee7e5;text-align:left}th{color:#516672;white-space:nowrap}td:first-child{white-space:nowrap;font-weight:600}.yes{color:#08725a;background:#e6f8ef}.no{color:#974420;background:#fff1e7}button,select{font:inherit;padding:8px;border:1px solid #bacbc8;border-radius:6px;background:white;color:#123639;cursor:pointer}select{margin:0 6px 10px 0;max-width:100%}canvas{width:100%;height:240px}input{width:100%;accent-color:#137d68}b{color:#126658}.note{font-size:14px;color:#50676e}#facts{display:flex;gap:3vw;flex-wrap:wrap;color:#c3e7e3}strong{font-size:25px;color:white;display:block}details{padding:8px 0}summary{cursor:pointer;font-weight:bold}
+</style>
+<header><small>DUAL YAM &nbsp; / &nbsp; MODEL C &nbsp; / &nbsp; VALIDATION</small>
+<h1>π0.5 at 11,000 updates</h1><p>Running-average weights · Four samples per plan · 25 commands per replan</p><div id="facts"></div></header>
+<section><h2>What happened in each episode?</h2><p>These are short validation runs on native simulator tasks. Timeouts describe the evaluation limit. They do not establish that a skill is absent.</p>
+<select id="episode" aria-label="Episode"></select><select id="item" aria-label="Object"></select>
+<p id="prompt"></p><p id="result"></p>
+<canvas id="chart" width="1100" height="250"></canvas><input type="range" id="tick" min="0" value="0" aria-label="Control step">
+<p id="value"></p><div id="windows"></div>
+<p class="note">Drag the slider to compare object motion with gripper aperture. Object displacement includes sliding, tipping and falls. It does not prove a stable grasp.</p></section>
+<section><h2>Skill evidence</h2><p>Each count is the number of episodes with a signal over the number eligible for that check. A dash means there was no scorable opportunity. These are diagnostic thresholds, not isolated proficiency tests.</p><div id="skills"></div></section>
+<section><h2>All closed-loop attempts</h2><p class="note">Choose a row to examine its trajectory. Distances use the nearest relevant object origin.</p><div id="attempts"></div></section>
+<section><h2>Recorded demonstrations</h2><p>Mean absolute error over 50-action windows. Lower is better. The comparison repeats the last command. Green indicates a smaller error. These values do not measure simulated success.</p><div id="offline"></div><p id="verify" class="note"></p></section>
+<script>
+const d=INSERT_RECORDS;
+const q=id=>document.getElementById(id), runs=d.episodes, all=runs.map(e=>e.summary);
+function table(id,head,rows){
+ let t=document.createElement('table'),tr=t.insertRow();
+ head.forEach(h=>{let c=document.createElement('th');c.textContent=h;tr.appendChild(c)});
+ rows.forEach(items=>{let row=t.insertRow();items.forEach(v=>{let c=row.insertCell();if(v instanceof Node)c.appendChild(v);else if(Array.isArray(v)){c.textContent=v[0];c.className=v[1]}else c.textContent=v})});
+ q(id).replaceChildren(t)
+}
+function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+function title(s){return s.family+' · '+s.task.replaceAll('_',' ')+' · layout '+s.layout}
+function count(rows,k){let valid=rows.filter(x=>x[k]!==null);return valid.length?valid.filter(x=>x[k]).length+' / '+valid.length:'—'}
+for(const [value,name] of [[count(all,'success'),'Tasks solved per episode'],[all.reduce((n,s)=>n+s.steps,0).toLocaleString(),'Actions executed'],[d.offline.all.windows,'Validation windows'],[all.filter(x=>x.outcome=='timeout').length,'Timeouts']]){
+ let box=document.createElement('div'),n=document.createElement('strong');n.textContent=value;box.append(n,name);q('facts').append(box)
+}
+all.forEach((s,i)=>q('episode').add(new Option(title(s),i)));
+function get(){return runs[+q('episode').value]}
+function select(){
+ let e=get(),s=e.summary,items=Object.keys(e.tracks);
+ items.sort((a,b)=>Math.max(...e.tracks[b].flat())-Math.max(...e.tracks[a].flat()));
+ q('item').replaceChildren(...items.map(k=>new Option(k,k)));
+ q('prompt').textContent=e.instruction;
+ q('result').textContent=s.outcome.replaceAll('_',' ')+' · '+s.steps+' of '+e.limit+' actions'+(s.violations.length?' · Forbidden lift of '+s.violations.join(', '):'');
+ q('tick').max=s.steps; q('tick').value=e.bouts.length?e.bouts[0].start:s.steps;
+ q('windows').replaceChildren(...e.bouts.map(b=>button(b.label+' · '+(b.side?'Right':'Left')+' · '+b.start+'–'+b.end+' · '+b.peak_cm+' cm peak',()=>{q('item').value=b.label;q('tick').value=b.start;draw()})));
+ draw(); detail()
+}
+function draw(){
+ let e=get(),a=e.tracks[q('item').value],i=+q('tick').value,ctx=q('chart').getContext('2d');
+ let lo=Math.min(-10,...a.flat()),hi=Math.max(40,...a.flat());
+ let X=n=>68+1000*n/(a.length-1),Y=v=>207-170*(v-lo)/(hi-lo);
+ ctx.clearRect(0,0,1100,250);ctx.font='16px system-ui';
+ for(let v of [lo,0,hi]){ctx.fillStyle='#56686e';ctx.fillText(Math.round(v),4,Y(v)+5);ctx.fillRect(68,Y(v),1000,0.5)}
+ for(let [j,color,name] of [[0,'#09846b','Height change (mm)'],[1,'#a45a26','Horizontal displacement (mm)']]){
+ ctx.fillStyle=ctx.strokeStyle=color;ctx.fillText(name,70+j*280,20);ctx.lineWidth=2.6;ctx.beginPath();a.forEach((p,n)=>ctx.lineTo(X(n),Y(p[j])));ctx.stroke()}
+ ctx.fillStyle='#183442';ctx.fillRect(X(i),34,2,180);ctx.fillText('Reset',68,236);ctx.fillText('Step '+(a.length-1),980,236);
+ q('value').textContent='Step '+i+'   ·   Height change '+a[i][0]+' mm   ·   Horizontal '+a[i][1]+' mm   ·   Grippers open L '+Math.round(e.grip[i][0]*100)+'% / R '+Math.round(e.grip[i][1]*100)+'%'
+}
+function detail(){
+ const s=get().summary;
+ table('skills',['Signal','All eligible','Selected episode','Interpretation'],d.skills.map((k,i)=>[k,count(all,k),s[k]===null?'—':s[k]?['Observed','yes']:['Absent','no'],d.defs[i]]))
+}
+q('episode').onchange=select;q('item').onchange=draw;q('tick').oninput=draw;select();
+table('attempts',['Episode','Outcome','Steps','Closest (mm)','Clipped steps','Seconds / plan'],all.map((s,i)=>[button(title(s),()=>{q('episode').value=i;select();q('episode').scrollIntoView()}),s.outcome,s.steps,s.closest_mm,s.clipped,s.inference_s]));
+table('offline',['Family','Windows','Joint MAE (rad)','Repeat','Gripper MAE','Repeat'],Object.keys(d.offline).sort().map(k=>{let v=d.offline[k];return [k,v.windows,...['joint_mae','gripper_mae'].flatMap(m=>[[v.ema4[m].toFixed(4),v.ema4[m]<v.repeat[m]?'yes':'no'],v.repeat[m].toFixed(4)])]}));
+q('verify').textContent='Parity check on window '+d.verified.window+' • max difference '+d.verified.max_abs_error.toExponential(3)+' • previous-command offset test '+(d.verified.offset_test?'passed':'failed');
+</script></html>

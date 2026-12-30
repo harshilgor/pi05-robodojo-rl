@@ -66,7 +66,7 @@ class Pi05:
         )
 
     @torch.no_grad()
-    def actions(self, request):
+    def actions(self, request, samples=1):
         sample = {
             # The same resizing as the training loader.
             "images": {
@@ -80,7 +80,7 @@ class Pi05:
             "actions": torch.zeros(self.horizon, len(request["state"])),
             "instruction": request["instruction"],
         }
-        observation, targets = torch_policy_batch([sample], self.preprocess, self.device)
+        observation, targets = torch_policy_batch([sample] * samples, self.preprocess, self.device)
         generator = torch.Generator(device=self.device).manual_seed(request["seed"])
         noise = torch.randn(targets.shape, device=self.device, generator=generator)
         if request["weights"] == "original":
@@ -91,7 +91,7 @@ class Pi05:
         else:
             predicted = self.model.sample_actions(self.device, observation, noise=noise)
         actions = self.preprocess.restore_actions(
-            predicted[0].float().cpu().numpy(), request["state"], request.get("previous_action", request["state"])
+            predicted.float().mean(dim=0).cpu().numpy(), request["state"], request.get("previous_action", request["state"])
         )
         if not np.isfinite(actions).all():
             raise FloatingPointError("The policy returned nonfinite actions")

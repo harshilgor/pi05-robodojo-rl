@@ -1,0 +1,23 @@
+DATA {'demos': 40, 'practice': 32, 'demo_windows': 2412, 'test_windows': 172, 'practice_windows': 239}
+Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+WARNING:huggingface_hub._snapshot_download:Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+VERIFIED {'checkpoint': 'checkpoints/pi05_robodojo_lora/final_command_torch/11000', 'averaged': True, 'samples': 4, 'reference': 'previous_action', 'window': 1777, 'max_abs_error': 2.384185791015625e-07, 'mean_abs_error': 3.146539841379438e-08, 'offset_test': True}
+Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+WARNING:huggingface_hub._snapshot_download:Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+WARNING:huggingface_hub._snapshot_download:Returning existing local_dir `data/real-robodojo-teleop-500` as remote repo cannot be accessed in `snapshot_download` (Cannot reach https://huggingface.co/api/datasets/se3labs/real-robodojo-teleop-500/revision/648c6ea4ef64a3434be402fd9b149199053c3270: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.).
+LOSS CHECK relative gap to the original training loss 0.0
+START retention 0.0519 unseen demos 0.07988383383490145
+SPEED 2.38 s per update, peak_mb 19541
+TRAIN {'step': 100, 'minutes': 3.6, 'train': 0.05270252898335457, 'unseen_demos': 0.0677469025249593}
+TRAIN {'step': 200, 'minutes': 7.1, 'train': 0.042947503197938205, 'unseen_demos': 0.05377889919327572}
+TRAIN {'step': 300, 'minutes': 10.5, 'train': 0.040293640326708555, 'unseen_demos': 0.04806261076009832}
+TRAIN {'step': 400, 'minutes': 14.0, 'train': 0.03902223490178585, 'unseen_demos': 0.04139805338345468}
+TRAIN {'step': 500, 'minutes': 17.5, 'train': 0.0347400775924325, 'unseen_demos': 0.03567341266898438}
+TRAIN {'step': 600, 'minutes': 20.9, 'train': 0.03292340749874711, 'unseen_demos': 0.033694377646315846}
+TRAIN {'step': 700, 'minutes': 24.4, 'train': 0.033611559821292755, 'unseen_demos': 0.032233956595882775}
+TRAIN {'step': 800, 'minutes': 27.9, 'train': 0.03187827709130943, 'unseen_demos': 0.03214188726851717}
+TRAIN {'step': 900, 'minutes': 31.4, 'train': 0.02976117167621851, 'unseen_demos': 0.032211596803972495}
+TRAIN {'step': 1000, 'minutes': 34.9, 'train': 0.03146214524284005, 'unseen_demos': 0.031749142153421415}
+TRAIN {'step': 1100, 'minutes': 38.3, 'train': 0.03348586929962039, 'unseen_demos': 0.03119722719420679}
+DONE updates 1151 retention True unseen demos 0.07988383383490145 -> 0.03133956407546066
