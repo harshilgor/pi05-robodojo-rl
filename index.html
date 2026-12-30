@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching π0.5 to plug in a charger</title>
+<meta name="description" content="What we tried to make a π0.5 robot model succeed in the RoboDojo simulator, what worked and what did not.">
+<meta property="og:title" content="Teaching π0.5 to plug in a charger">
+<meta property="og:description" content="What we tried to make a π0.5 robot model succeed in the RoboDojo simulator, what worked and what did not.">
+<meta property="og:image" content="https://harshilgor.github.io/pi05-robodojo-rl/plugged_in.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Page"><a href="#run">The run</a><a href="#tried">What we tried</a><a href="#scores">Scores</a><a href="#learned">Lessons</a><a href="https://github.com/harshilgor/pi05-robodojo-rl">Code on GitHub</a></nav></header>
+<main>
+
+<section class="intro">
+<h1>Teaching π0.5 to plug in a charger</h1>
+<p class="lead">π0.5 is a robot model that turns camera pictures and an instruction into arm movements. We are training it to finish two-armed table tasks in the RoboDojo simulator. This page shows what we tried, what helped and what did not.</p>
+<div class="answer">
+<p><strong>Where we are, 30 December 2026.</strong> Fine-tuning made the model copy human demos more accurately, with 45% less error on the charger task. That alone did not get the charger plugged in. It went in when π0.5 did the pick-up and handover, and GPT-6.3 Astra did the precise last part. That is one scene so far, not a success rate.</p>
+</div>
+</section>
+
+<section id="run">
+<h2>The run that worked, move by move</h2>
+<p>π0.5 picks up the charger and passes it to the other hand. Astra then sees the same three cameras and names where each hand should go. It took 28 moves, and the simulator waited while Astra thought. Our π0.5 had failed this same scene on its own.</p>
+<div class="player" id="player">
+<div class="views"><figure><div class="view" id="v0" role="img" aria-label="Head camera"></div><figcaption>Head camera</figcaption></figure><figure><div class="view" id="v1" role="img" aria-label="Left hand camera"></div><figcaption>Left hand</figcaption></figure><figure><div class="view" id="v2" role="img" aria-label="Right hand camera"></div><figcaption>Right hand</figcaption></figure></div>
+<div class="controls"><button id="play" type="button">Play</button><button id="prev" type="button" aria-label="Previous move">Back</button><button id="next" type="button" aria-label="Next move">Next</button><input id="seek" type="range" min="0" max="27" value="0" aria-label="Move"><span id="count" class="num">1 of 28</span></div>
+<p class="note"><span class="soft">Astra’s note before this move</span><br><span id="note">Turn on JavaScript to step through the run.</span></p>
+</div>
+<dl class="facts"><div><dt>Steps used</dt><dd>382 of 400</dd></div><div><dt>Whole scene</dt><dd>4 min 13 s</dd></div><div><dt>Waiting for Astra</dt><dd>2 min 56 s</dd></div><div><dt>OpenAI cost</dt><dd>about $0.88</dd></div></dl>
+</section>
+
+<section id="tried">
+<h2>Everything we tried</h2>
+<p>In the order we tried it. “Skill” compares the model with a robot that holds still: 0 is no better than holding still, 1 is a perfect copy of the human.</p>
+
+<h3>1. Supervised fine-tuning on the YAM arm</h3>
+<p>The model copied 500 recordings of people driving a real YAM robot through ten tasks.</p>
+<div class="scroll"><table class="tried"><thead><tr><th>What we changed</th><th>What happened</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Small adapters, 1.3 million values</td><td>Joint error fell from 0.354 to 0.163 rad after 500 updates. Holding still scored 0.110, so it was still worse than not moving.</td><td class="v"><span class="part">Partly</span></td></tr>
+<tr><td>Predict changes from the current position</td><td>Joint error fell further, to 0.126 rad. Still worse than holding still.</td><td class="v"><span class="part">Partly</span></td></tr>
+<tr><td>Train the whole movement part, 430 million values</td><td>Validation loss fell from 0.0297 with adapters to 0.0250.</td><td class="v"><span class="yes">Helped</span></td></tr>
+<tr><td>Train longer, 8,000 to 12,000 updates</td><td>Skill changed by +0.003, which is within noise. It mostly learned the training recordings better.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Tell the model its joint speed in the prompt</td><td>Skill changed by −0.010, within noise. Scrambling the speeds changed almost nothing, so the model ignored them.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td><strong>Predict changes from the last command</strong></td><td>Skill rose by 0.110, and by 0.255 on small movements. The real arm always stops slightly short of its command, and the old targets asked the model to guess that hidden gap.</td><td class="v"><span class="yes">Helped most</span></td></tr>
+<tr><td>Add a trainable speed encoder</td><td>Skill changed by 0.000.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Train longer again, to 11,000 updates</td><td>Skill changed by +0.004, within noise. Supervised training had levelled off.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Average several predictions</td><td>Skill rose from 0.097 for one prediction to 0.219 for four and 0.257 for eight. Averaging always lowers this kind of error, so it is not proof of better behaviour.</td><td class="v"><span class="yes">Helped</span></td></tr>
+</tbody></table></div>
+<figure class="chart"><figcaption><strong>Only one change to the model moved skill clearly</strong><br><span class="soft">Average skill of a single prediction on 300 held-out moments. Higher is better.</span></figcaption><div id="skill"></div>
+<details><summary>Show as a table</summary><div class="scroll" id="skillTable"></div></details></figure>
+
+<h3>2. Learning from practice in the simulator</h3>
+<p>In the simulator, that fine-tuned model finished 0 of 16 attempts across ten tasks. It often reached and lifted objects, then dropped or misplaced them. So we tried to learn from practice, mostly on the charger.</p>
+<div class="scroll"><table class="tried"><thead><tr><th>What we tried</th><th>What happened</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Small learned corrections on top of the frozen model (TD3)</td><td>After 10,000 practice actions, no successes with or without it, in 2 scenes each. In one scene it made less progress than the frozen model. About 61% of its corrections hit their limit.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Corrections copied from human demos</td><td>2.6% less joint error and 7.1% less gripper error on recordings. In the simulator, 0 of 6 with it and 0 of 6 without.</td><td class="v"><span class="no">No gain in the simulator</span></td></tr>
+<tr><td>A judge that scores moves from past attempts (IQL)</td><td>Adding camera pictures made its ranking of moves somewhat better, 0.29 against 0.22, but not reliable enough to train on. None of the 40 attempts it learned from had succeeded.</td><td class="v"><span class="no">Not used</span></td></tr>
+<tr><td>Extra weight on the better attempts</td><td>A first small test on 4 scenes: no successes for either model, and the new one lost a lift the old one had managed.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Charger rounds 1 and 2: adapters, scripted demos and recoveries</td><td>0 of 14 in round 1 and 0 of 6 in round 2.</td><td class="v"><span class="no">No gain</span></td></tr>
+<tr><td>Charger round 3: train all 430 million movement values on 3 scenes</td><td>Plugged in 2 of 9 on the scenes it trained on, both in the same scene. Error on real demos rose for all ten tasks, by up to 4.6 times.</td><td class="v"><span class="part">Learned it, forgot the rest</span></td></tr>
+</tbody></table></div>
+
+<h3>3. RoboDojo’s own arm, the X5</h3>
+<p>We moved to RoboDojo’s own arm and started from its team’s finished X5 model. We trained it for 5,000 updates and kept the version from update 3,500. The first half favoured the charger and mugs. The second half gave all 35 tasks an equal share.</p>
+<figure class="chart"><figcaption><strong>Error fell on every group of tasks</strong><br><span class="soft">Change in error since the start, on demos kept out of training. Lower is better.</span></figcaption><div class="legend" id="legend"></div><div id="x5"></div>
+<details><summary>Show as a table</summary><div class="scroll" id="x5Table"></div></details></figure>
+<p>Success did not follow. After training the model finished 1 of 35 attempts, against 0 of 56 before, and one success could be luck. It still picked up the charger in 4 of 5 attempts and a mug in 5 of 5. It failed at the precise last part.</p>
+
+<h3>4. Handing the last part to Astra</h3>
+<p>So we kept π0.5 for the part it does well, and let a general model that can see and reason do the lining up. <a href="#run">It worked in the first real scene.</a> Astra is not told the simulator’s true object positions.</p>
+</section>
+
+<section id="scores">
+<h2>Scores in the simulator</h2>
+<p>A task counts only when RoboDojo’s own rule says it is finished. For the charger, that means fully inserted, upright, and both arms back home.</p>
+<h3>Plug in the charger</h3>
+<div class="scroll"><table class="scores"><thead><tr><th>Arm</th><th>Model</th><th>Plugged in</th></tr></thead><tbody>
+<tr><td>YAM</td><td>Fine-tuned model, 11,000 updates</td><td class="num">0 of 6</td></tr>
+<tr><td>YAM</td><td>Charger round 1</td><td class="num">0 of 14</td></tr>
+<tr><td>YAM</td><td>Charger round 2</td><td class="num">0 of 6</td></tr>
+<tr><td>YAM</td><td>Charger round 3, on its training scenes</td><td class="num">2 of 9</td></tr>
+<tr><td>X5</td><td>RoboDojo team’s model</td><td class="num">0 of 20</td></tr>
+<tr><td>X5</td><td>After our training</td><td class="num">0 of 5</td></tr>
+<tr class="best"><td>X5</td><td>After our training, with Astra</td><td class="num">1 of 1</td></tr>
+</tbody></table></div>
+<p class="soft">The two arms had different scenes and time limits, so do not compare YAM rows with X5 rows.</p>
+<h3>Other X5 tasks</h3>
+<div class="scroll"><table class="scores"><thead><tr><th>Task</th><th>Before our training</th><th>After our training</th></tr></thead><tbody>
+<tr><td>Hang mugs</td><td class="num">0 of 16</td><td class="num">0 of 5</td></tr>
+<tr><td>Insert tubes</td><td class="num">0 of 5</td><td class="num">0 of 5</td></tr>
+<tr><td>Press by number</td><td class="num">0 of 5</td><td class="num">0 of 5</td></tr>
+<tr><td>Cover blocks</td><td class="num">0 of 5</td><td class="num">0 of 5</td></tr>
+<tr><td>Classify objects</td><td class="num">0 of 5</td><td class="num">1 of 5</td></tr>
+<tr><td>Play stacking toy</td><td>not run</td><td class="num">0 of 5</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="learned">
+<h2>What we learned</h2>
+<ul>
+<li><strong>Copying demos better is not the same as finishing tasks.</strong> Error fell by up to 45%, while success barely moved.</li>
+<li><strong>What the model is asked to predict mattered more than more training.</strong> Measuring from the last command helped more than any extra input or longer run.</li>
+<li><strong>Hard training on one task can wipe out the others.</strong> Later training has to protect the old skills.</li>
+<li><strong>The hard part is the last few millimetres.</strong> The model reaches, lifts and passes objects, then misses the fit.</li>
+</ul>
+<h2>What we do not know yet</h2>
+<ul>
+<li>How often π0.5 with Astra succeeds. One scene cannot tell us.</li>
+<li>Whether our training was needed for it. Astra has not been tried with the original X5 model, which already picked up the charger in 20 of 20 attempts.</li>
+<li>Whether it always fits in the time limit. This run finished 18 steps before the end.</li>
+</ul>
+<h2>What comes next</h2>
+<p>More charger scenes with Astra, to get a real success rate. After that, reinforcement learning on one task at a time, starting from a model trained equally on every task.</p>
+</section>
+
+</main>
+<footer><p>Built on <a href="https://github.com/Physical-Intelligence/openpi">Physical Intelligence’s π0.5</a> and the RoboDojo simulator and its Astra harness. Most of these tests are small, so read them as early signs. Last updated 30 December 2026.</p></footer>
+<div id="tip" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
