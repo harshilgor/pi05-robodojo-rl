@@ -2,6 +2,23 @@
 
 Fine-tuning Physical Intelligence's π0.5 vision-language-action model on 500 real YAM teleoperation recordings (10 tasks), with careful held-out evaluation. The next phase is building physics-realistic simulation environments and RL on top of the fine-tuned model.
 
+## Latest: the X5 arm, and GPT-6.3 Astra finishing the charger task (30 December 2026)
+
+We fine-tuned the RoboDojo team's X5 π0.5 model, then let GPT-6.3 Astra take over for the precise last part of plugging in a charger.
+
+| Charger task in the simulator | Plugged in |
+|---|---|
+| Before our training | 0 of 20 |
+| After our training | 0 of 5 |
+| **After our training + Astra** | **1 of 1** |
+
+![The charger plugged into the power strip](results/x5/astra_charger_scene0/3_plugged_in.jpg)
+
+- **Fine-tuning alone:** error on held-out demos fell 45% (charger), 11% (mugs) and 30% (other 33 tasks), but only 1 of 35 simulator attempts succeeded.
+- **With Astra:** one scene, 28 calls, about $0.88. One scene is not a success rate, and Astra has not been tried with the original model.
+
+Details, pictures and every Astra move: [`results/x5/RESULTS.md`](results/x5/RESULTS.md).
+
 ## Results so far
 
 On the same 300 held-out validation windows (all 10 tasks, fixed noise, 8 samples per window). Skill compares against holding still: 0 means holding still, 1 means perfect.

@@ -1,0 +1,93 @@
+[
+ {
+  "model": "Before our training",
+  "task": "Classify objects",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "After our training",
+  "task": "Classify objects",
+  "success": 1,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "Before our training",
+  "task": "Cover blocks",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "After our training",
+  "task": "Cover blocks",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "Before our training",
+  "task": "Hang mugs",
+  "success": 0,
+  "attempts": 16,
+  "note": "picked up a mug in 16 of 16"
+ },
+ {
+  "model": "After our training",
+  "task": "Hang mugs",
+  "success": 0,
+  "attempts": 5,
+  "note": "picked up a mug in 5 of 5"
+ },
+ {
+  "model": "Before our training",
+  "task": "Insert tubes",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "After our training",
+  "task": "Insert tubes",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "After our training",
+  "task": "Play stacking toy",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "Before our training",
+  "task": "Plug in charger",
+  "success": 0,
+  "attempts": 20,
+  "note": "picked up the charger in 20 of 20"
+ },
+ {
+  "model": "After our training",
+  "task": "Plug in charger",
+  "success": 0,
+  "attempts": 5,
+  "note": "picked up the charger in 4 of 5"
+ },
+ {
+  "model": "Before our training",
+  "task": "Press by number",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ },
+ {
+  "model": "After our training",
+  "task": "Press by number",
+  "success": 0,
+  "attempts": 5,
+  "note": ""
+ }
+]
